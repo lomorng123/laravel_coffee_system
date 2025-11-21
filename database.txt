@@ -1,0 +1,38 @@
+Schema::create('sells', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('invoice_id')->constrained('invoices')->onDelete('cascade');
+            $table->foreignId('pro_price_id')->constrained('product_prices')->onDelete('cascade');
+            $table->integer('qty');
+            $table->timestamps();
+        });
+
+
+ Schema::create('invoices', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('emp_id')->constrained('employees')->onDelete('cascade');
+            $table->foreignId('cus_id')->constrained('customers')->onDelete('cascade');
+            $table->tinyInteger('discount');
+            $table->dateTime('datetimes')->useCurrent();
+            $table->tinyInteger('status')->default(0);
+            $table->timestamps();
+        });
+
+ Schema::create('product_prices', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('pro_id')->constrained('proucts')->onDelete('cascade');
+            $table->foreignId('emp_id')->constrained('employyees')->onDelete('cascade');
+            $table->float('price',2);
+            $table->tinyInteger('active')->default(1);
+            $table->dateTime('datetime')->useCurrent();
+            $table->timestamps();
+        });
+
+
+Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('cat_id')->constrained('categories')->onDelete('cascade');
+            $table->string('pro_name');
+            $table->string('picture');
+            $table->tinyInteger('status')->default(0);
+            $table->timestamps();
+        });
